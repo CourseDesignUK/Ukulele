@@ -165,8 +165,15 @@ function openSong(id){
  currentSong=songs.find(s=>s.id===id);if(!currentSong)return;
  rotateDismissed=false;
  $("songTitle").textContent=currentSong.title;
- $("songMeta").textContent=currentSong.artist+" · "+(currentSong.style==="Chords"?"Chords":"Tab");
- let body=Array.isArray(currentSong.lines)?currentSong.lines.join("\n"):(currentSong.tab||"");
+ let metaParts=[currentSong.artist];
+ if(currentSong.key)metaParts.push("Key of "+currentSong.key);
+ if(currentSong.capo)metaParts.push("Capo "+currentSong.capo);
+ if(currentSong.strum)metaParts.push("Strum: "+currentSong.strum);
+ $("songMeta").textContent=metaParts.join(" · ");
+ let rawLines=Array.isArray(currentSong.lines)?currentSong.lines:(currentSong.tab||"").split("\n");
+ let cleanBodyLines=rawLines.filter(ln=>!/^\s*(KEY|CHORDS)\s*:/i.test(ln));
+ while(cleanBodyLines.length&&!cleanBodyLines[0].trim())cleanBodyLines.shift();
+ let body=cleanBodyLines.join("\n");
  let isTab=currentSong.style!=="Chords";
  let pre=$("tabContent");
  pre.classList.toggle("is-tab",isTab);

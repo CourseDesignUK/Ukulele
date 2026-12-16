@@ -13,9 +13,6 @@
   ],
   "desc": "Key of C. Four-chord driving progression with held bars. Chords: C, Am, F, G.",
   "lines": [
-    "KEY: C",
-    "CHORDS: [C] [Am] [F] [G]",
-    "",
     "=== VERSE 1 ===",
     "[C]          [Am]",
     "[Am]         [F]  (2-3-4-1)",
