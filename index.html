@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a24">
-<title>UkeShelf — Ukulele Tabs & Tuner</title>
+<title>Ciren Uke Group — Ukulele Tabs & Tuner</title>
 <style>
 :root{--bg:#101a24;--panel:#182633;--panel2:#203342;--ink:#f3f5f2;--muted:#a9bac3;--mint:#9be3c2;--gold:#ffd17b;--line:#314654;--red:#ff8b83}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#233d4b 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -17,17 +17,17 @@ main{max-width:1180px;margin:auto;padding:8px 22px 60px}.hero{display:flex;justi
 .tuner-face{background:#0d151d;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.note{font-size:clamp(58px,10vw,90px);font-weight:800;line-height:1.1;color:var(--mint);letter-spacing:-3px}.freq{color:var(--muted);font-variant-numeric:tabular-nums}.meter{height:9px;background:#273945;border-radius:9px;position:relative;margin:24px 5px 9px}.meter:before{content:"";position:absolute;left:50%;top:-6px;height:21px;width:2px;background:#f3f5f2}.needle{position:absolute;left:50%;top:-5px;width:4px;height:19px;background:var(--gold);border-radius:4px;transform:translateX(-50%);transition:left .08s}.meter-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.status{font-size:16px;font-weight:700;margin-top:12px}.strings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.string{padding:10px 5px;border-radius:12px;background:var(--panel2);text-align:center;border:1px solid var(--line)}.string b{display:block;font-size:21px;color:var(--mint)}.string small{color:var(--muted)}
 .controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hint{color:var(--muted);font-size:12px;margin-top:12px}
 .searchrow{display:flex;gap:10px;margin-bottom:16px}.searchrow input,.searchrow select,input,select{background:#0e1922;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;font:inherit;min-width:0}.searchrow input{flex:1}
-.library{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.song{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:8px}.song h4{font-size:16px;margin:0}.song p{font-size:12px;color:var(--muted);margin:0}.song .meta{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;border-radius:99px;background:var(--panel2);padding:4px 8px;color:var(--muted)}.song .actions{display:flex;gap:7px;margin-top:auto;padding-top:7px}.song .actions button{font-size:12px;padding:7px 10px}.song .actions button:first-child{flex:1}
+.library{width:100%}.song-table{width:100%;border-collapse:collapse;font-size:14px}.song-table th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 10px 9px;border-bottom:1px solid var(--line);font-weight:700}.song-table td{padding:11px 10px;border-bottom:1px solid #243642;vertical-align:middle}.song-table tbody tr:hover{background:rgba(155,227,194,.06)}.song-artist{font-weight:700;color:var(--ink)}.song-link{background:none;border:0;padding:0;margin:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.song-link:hover{color:var(--mint)}.song-type{color:var(--ink);white-space:nowrap;width:72px}.song-fav{width:38px;text-align:right}.fav-btn{background:none;border:0;padding:4px 6px;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.fav-btn.on{color:var(--gold)}.fav-btn:hover{border-color:transparent;color:var(--gold)}.tag{font-size:11px;border-radius:99px;background:var(--panel2);padding:4px 8px;color:var(--muted)}
 .reader-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reader h2{margin:0;font-size:26px}.reader pre{white-space:pre-wrap;overflow:auto;background:#0b141c;border:1px solid var(--line);border-radius:14px;padding:18px;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.chord{color:var(--gold);font-weight:800}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chordgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}.chordbox:hover{border-color:var(--mint);transform:translateY(-1px)}.chordbox.selected{border-color:var(--mint);background:#142829;box-shadow:0 0 0 1px var(--mint)}.chordbox.selected::after{content:"✓";position:absolute;top:7px;right:8px;width:18px;height:18px;border-radius:99px;background:var(--mint);color:#10221d;font-size:11px;font-weight:900;display:grid;place-items:center}.chordbox b{font-size:18px;color:var(--mint)}.chordbox small{display:block;color:var(--muted);font-size:11px}.chord-svg{width:88px;height:96px;display:block}.chord-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 12px;padding-top:16px;border-top:1px solid var(--line)}.chord-filter-bar h4{margin:0;font-size:16px}.chord-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chord-pill{font-size:12px;font-weight:700;border-radius:99px;background:#142829;border:1px solid #477663;color:var(--mint);padding:3px 9px}
+.chordgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}.chordbox:hover{border-color:var(--mint);transform:translateY(-1px)}.chordbox.selected{border-color:var(--mint);background:#142829;box-shadow:0 0 0 1px var(--mint)}.chordbox.selected::after{content:"✓";position:absolute;top:4px;right:4px;width:15px;height:15px;border-radius:99px;background:var(--mint);color:#10221d;font-size:10px;font-weight:900;display:grid;place-items:center}.chordbox b{font-size:15px;line-height:1.1;color:var(--mint)}.chordbox small{display:block;color:var(--muted);font-size:10px}.chord-svg{width:100%;max-width:74px;height:auto;display:block}.chord-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}.chord-filter-bar h4{margin:0;font-size:14px}.chord-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chord-pill{font-size:11px;font-weight:700;border-radius:99px;background:#142829;border:1px solid #477663;color:var(--mint);padding:2px 8px}.clear-btn{font-size:12px;padding:5px 10px;border-radius:9px}
 footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.library{grid-template-columns:repeat(2,1fr)}.chordgrid{grid-template-columns:repeat(3,1fr)}.hero{align-items:start;flex-direction:column}header{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}}
-@media(max-width:500px){.library{grid-template-columns:1fr}.searchrow{flex-direction:column}.chordgrid{grid-template-columns:repeat(2,1fr)}main{padding-left:14px;padding-right:14px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}header{align-items:flex-start;flex-direction:column;padding:14px 14px 10px;gap:10px}nav{width:100%}nav button{flex:1;padding:8px 10px;font-size:13px}}
+@media(max-width:500px){.searchrow{flex-direction:column}.card{padding:12px}.chordgrid{grid-template-columns:repeat(5,1fr);gap:5px}.chordbox{padding:5px 2px;border-radius:9px}.chordbox b{font-size:13px}.chordbox small{display:none}.chord-svg{max-width:56px}.song-table{font-size:13px}.song-table th,.song-table td{padding:9px 6px}main{padding:4px 10px 36px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">♫</div><div><h1>UkeShelf</h1><small>Your ukulele practice space</small></div></div>
+ <div class="brand"><div class="logo">♫</div><div><h1>Ciren Uke Group</h1><small>Your ukulele practice space</small></div></div>
  <nav><button class="active" data-tab="tuner">Tuner</button><button data-tab="library">Tab library</button><button data-tab="chords">Chord guide</button></nav>
 </header>
 <main>
@@ -59,17 +59,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
  </section>
  <section id="chords" class="view">
   <div class="card">
-   <div class="reader-top"><div><h3>Quick chord guide</h3><p class="sub">Tap the chords you know to filter songs that only use those chords.</p></div><button id="clearChords" style="display:none">Clear selection</button></div>
    <div class="chordgrid" id="chordGrid"></div>
-   <p class="hint">Finger numbers: 1 = index, 2 = middle, 3 = ring, 4 = little finger. Open circles (○) mean play the open string. Strings are G–C–E–A left to right.</p>
-   <div class="chord-filter-bar"><div class="chord-pills" id="selectedChordPills"><h4>Songs with selected chords</h4></div><span class="tag" id="matchCount">Tap chords above</span></div>
+   <div class="chord-filter-bar"><div class="chord-pills" id="selectedChordPills"><h4>Tap chords to filter songs</h4></div><div style="display:flex;align-items:center;gap:6px"><button id="clearChords" class="clear-btn" style="display:none">Clear</button><span class="tag" id="matchCount">0 selected</span></div></div>
    <div class="library" id="chordMatches"></div>
   </div>
  </section>
 </main>
-<footer>UkeShelf · Your favourites are saved on this device.</footer>
+<footer>Ciren Uke Group · Your favourites are saved on this device.</footer>
 <script>
-let songs=[],chords=[],selectedChords=[];
+let songs=[],chords=[],selectedChords=[],lastJson="";
 let favourites=JSON.parse(localStorage.getItem("ukeshelf-favs")||"[]"),currentSong=null,fontSize=14;
 const $=id=>document.getElementById(id);
 function escapeHtml(str){return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -101,24 +99,34 @@ function chordSvg(c){
  });
  return `<svg class="chord-svg" viewBox="0 0 88 94" aria-hidden="true">${parts.join("")}</svg>`;
 }
-function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
+function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));let hero=document.querySelector(".hero");if(hero)hero.style.display=id==="tuner"?"":"none";if(id==="library"||id==="chords")loadLibrary(true);}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function songCardHtml(s){return `<article class="song"><h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.artist)}</p><div class="meta"><span class="tag">${escapeHtml(s.level)}</span><span class="tag">${escapeHtml(s.style)}</span></div><p>${escapeHtml(s.desc)}</p><div class="actions"><button class="primary" onclick="openSong(${s.id})">${s.style==="Chords"?"Open chords":"Open tab"}</button><button onclick="toggleFav(${s.id})">${favourites.includes(s.id)?"★":"☆"}</button></div></article>`}
-function renderLibrary(){let q=$("search").value.toLowerCase(),d=$("difficulty").value,f=$("filter").value;let list=songs.filter(s=>(!q||(s.title+" "+s.artist+" "+s.style).toLowerCase().includes(q))&&(!d||s.level===d)&&(f==="all"||favourites.includes(s.id)));$("count").textContent=list.length+" tabs";$("libraryGrid").innerHTML=list.map(songCardHtml).join("")||'<p style="color:var(--muted)">No tabs found. Try another search.</p>'}
+function renderSongTable(list,emptyMsg){
+ if(!list.length)return `<p style="color:var(--muted);margin:6px 0 0">${emptyMsg}</p>`;
+ let prevArtist="";
+ let rows=list.map(s=>{
+  let showArtist=s.artist!==prevArtist;prevArtist=s.artist;
+  let typeLabel=s.style==="Chords"?"Chords":"Tab";
+  let fav=favourites.includes(s.id);
+  return `<tr><td class="song-artist">${showArtist?escapeHtml(s.artist):""}</td><td><button type="button" class="song-link" onclick="openSong(${s.id})">${escapeHtml(s.title)}</button></td><td class="song-type">${typeLabel}</td><td class="song-fav"><button type="button" class="fav-btn${fav?" on":""}" aria-label="Toggle favourite" onclick="toggleFav(${s.id})">${fav?"★":"☆"}</button></td></tr>`;
+ }).join("");
+ return `<table class="song-table"><thead><tr><th>Artist</th><th>Song</th><th>Type</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderLibrary(){let q=$("search").value.toLowerCase(),d=$("difficulty").value,f=$("filter").value;let list=songs.filter(s=>(!q||(s.title+" "+s.artist+" "+s.style).toLowerCase().includes(q))&&(!d||s.level===d)&&(f==="all"||favourites.includes(s.id)));$("count").textContent=list.length+(list.length===1?" song":" songs");$("libraryGrid").innerHTML=renderSongTable(list,"No songs found. Try another search.")}
 function toggleChord(name){selectedChords=selectedChords.includes(name)?selectedChords.filter(c=>c!==name):[...selectedChords,name];renderChords();renderChordMatches()}
 function renderChords(){$("chordGrid").innerHTML=chords.map(c=>{let sel=selectedChords.includes(c.name);return `<button type="button" class="chordbox${sel?" selected":""}" aria-pressed="${sel}" onclick="toggleChord('${c.name}')"><b>${escapeHtml(c.name)}</b>${chordSvg(c)}<small>${escapeHtml(c.frets).split("-").join(" · ")}</small></button>`}).join("")}
 function renderChordMatches(){
  $("clearChords").style.display=selectedChords.length?"inline-block":"none";
  if(!selectedChords.length){
-  $("selectedChordPills").innerHTML="<h4>Songs with selected chords</h4>";
-  $("matchCount").textContent="Tap chords above";
-  $("chordMatches").innerHTML='<p style="color:var(--muted);grid-column:1/-1;margin:0">Tap one or more chords above to see songs you can play using only those chords.</p>';
+  $("selectedChordPills").innerHTML="<h4>Tap chords to filter songs</h4>";
+  $("matchCount").textContent="0 selected";
+  $("chordMatches").innerHTML="";
   return;
  }
  $("selectedChordPills").innerHTML="<h4>Playable with:</h4>"+selectedChords.map(c=>`<span class="chord-pill">${escapeHtml(c)}</span>`).join("");
  let matches=songs.filter(s=>Array.isArray(s.chords)&&s.chords.length>0&&s.chords.every(c=>selectedChords.includes(c)));
  $("matchCount").textContent=matches.length+(matches.length===1?" song":" songs");
- $("chordMatches").innerHTML=matches.map(songCardHtml).join("")||'<p style="color:var(--muted);grid-column:1/-1;margin:0">No songs use only those chords yet — tap a few more chords to unlock songs.</p>';
+ $("chordMatches").innerHTML=renderSongTable(matches,"No songs use only those chords yet — tap a few more chords.");
 }
 function toggleFav(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];localStorage.setItem("ukeshelf-favs",JSON.stringify(favourites));renderLibrary();if(selectedChords.length)renderChordMatches()}
 function openSong(id){currentSong=songs.find(s=>s.id===id);if(!currentSong)return;$("songTitle").textContent=currentSong.title;$("songMeta").textContent=currentSong.artist+" · "+currentSong.level+" · "+currentSong.style;$("songDesc").textContent=currentSong.desc;let body=Array.isArray(currentSong.lines)?currentSong.lines.join("\n"):(currentSong.tab||"");$("tabContent").innerHTML=formatTabContent(body);$("tabContent").style.fontSize=fontSize+"px";$("readerHint").textContent=currentSong.style==="Chords"?"Chords are highlighted in gold. Check the Chord guide tab for fingerings.":"Tab lines are shown A–E–C–G from top to bottom. Numbers indicate frets; 0 means play the open string.";showTab("reader")}
@@ -126,8 +134,11 @@ window.openSong=openSong;window.toggleFav=toggleFav;window.toggleChord=toggleCho
 $("clearChords").onclick=()=>{selectedChords=[];renderChords();renderChordMatches()};
 ["search","difficulty","filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderLibrary));
 $("backLibrary").onclick=()=>showTab("library");$("fontUp").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.min(22,fontSize+1))+"px"};$("fontDown").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.max(10,fontSize-1))+"px"};$("printTab").onclick=()=>window.print();
-async function loadLibrary(){try{let res=await fetch("./songs.json");if(!res.ok)throw new Error("HTTP "+res.status);let data=await res.json();songs=data.songs||[];chords=data.chords||[];renderChords();renderChordMatches();renderLibrary()}catch(e){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}
+async function loadLibrary(silent=false){try{let res=await fetch("./songs.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);let text=await res.text();if(text===lastJson)return;lastJson=text;let data=JSON.parse(text);songs=data.songs||[];chords=data.chords||[];renderChords();renderChordMatches();renderLibrary()}catch(e){if(!silent){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}}
 loadLibrary();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadLibrary(true)});
+window.addEventListener("focus",()=>loadLibrary(true));
+setInterval(()=>{if(!document.hidden)loadLibrary(true)},60000);
 
 // Microphone tuner: autocorrelation pitch estimate and equal-tempered note mapping.
 let audioContext=null,stream=null,raf=null,analyser=null,buffer=null;

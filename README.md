@@ -1,4 +1,4 @@
-# UkeCiren
+# Ciren Uke Group
 
 A lightweight, browser-based ukulele practice app. Built with vanilla HTML, CSS and JavaScript so it can be hosted as a static GitHub Pages site.
 
