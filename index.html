@@ -19,9 +19,9 @@ main{max-width:1180px;margin:auto;padding:8px 22px 60px}.hero{display:flex;justi
 .searchrow{display:flex;gap:10px;margin-bottom:16px}.searchrow input,.searchrow select,input,select{background:#0e1922;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;font:inherit;min-width:0}.searchrow input{flex:1}
 .library{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.song{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:8px}.song h4{font-size:16px;margin:0}.song p{font-size:12px;color:var(--muted);margin:0}.song .meta{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;border-radius:99px;background:var(--panel2);padding:4px 8px;color:var(--muted)}.song .actions{display:flex;gap:7px;margin-top:auto;padding-top:7px}.song .actions button{font-size:12px;padding:7px 10px}.song .actions button:first-child{flex:1}
 .reader-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reader h2{margin:0;font-size:26px}.reader pre{white-space:pre-wrap;overflow:auto;background:#0b141c;border:1px solid var(--line);border-radius:14px;padding:18px;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.chord{color:var(--gold);font-weight:800}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chordgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.chordbox b{font-size:18px;color:var(--mint)}.chordbox small{display:block;color:var(--muted);margin-top:4px}
+.chordgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}.chordbox:hover{border-color:var(--mint);transform:translateY(-1px)}.chordbox.selected{border-color:var(--mint);background:#142829;box-shadow:0 0 0 1px var(--mint)}.chordbox.selected::after{content:"✓";position:absolute;top:7px;right:8px;width:18px;height:18px;border-radius:99px;background:var(--mint);color:#10221d;font-size:11px;font-weight:900;display:grid;place-items:center}.chordbox b{font-size:18px;color:var(--mint)}.chordbox small{display:block;color:var(--muted);font-size:11px}.chord-svg{width:88px;height:96px;display:block}.chord-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 12px;padding-top:16px;border-top:1px solid var(--line)}.chord-filter-bar h4{margin:0;font-size:16px}.chord-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chord-pill{font-size:12px;font-weight:700;border-radius:99px;background:#142829;border:1px solid #477663;color:var(--mint);padding:3px 9px}
 footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.library{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}header{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.library{grid-template-columns:repeat(2,1fr)}.chordgrid{grid-template-columns:repeat(3,1fr)}.hero{align-items:start;flex-direction:column}header{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}}
 @media(max-width:500px){.library{grid-template-columns:1fr}.searchrow{flex-direction:column}.chordgrid{grid-template-columns:repeat(2,1fr)}main{padding-left:14px;padding-right:14px}}
 </style>
 </head>
@@ -58,26 +58,75 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
   <div class="card reader"><div class="reader-top"><div><div class="sub" id="songMeta">TAB</div><h2 id="songTitle">Song title</h2></div><div class="reader-tools"><button id="backLibrary">← Library</button><button id="fontDown">A−</button><button id="fontUp">A+</button><button id="printTab">Print</button></div></div><p class="sub" id="songDesc" style="margin-top:12px"></p><pre id="tabContent"></pre><div class="hint" id="readerHint">Tab lines are shown A–E–C–G from top to bottom. Numbers indicate frets; 0 means play the open string.</div></div>
  </section>
  <section id="chords" class="view">
-  <div class="card"><h3>Quick chord guide</h3><p class="sub">Common chords for standard G–C–E–A tuning.</p><div class="chordgrid" id="chordGrid"></div><p class="hint">Finger numbers: 1 = index, 2 = middle, 3 = ring, 4 = little finger. Fret positions are listed G–C–E–A.</p></div>
+  <div class="card">
+   <div class="reader-top"><div><h3>Quick chord guide</h3><p class="sub">Tap the chords you know to filter songs that only use those chords.</p></div><button id="clearChords" style="display:none">Clear selection</button></div>
+   <div class="chordgrid" id="chordGrid"></div>
+   <p class="hint">Finger numbers: 1 = index, 2 = middle, 3 = ring, 4 = little finger. Open circles (○) mean play the open string. Strings are G–C–E–A left to right.</p>
+   <div class="chord-filter-bar"><div class="chord-pills" id="selectedChordPills"><h4>Songs with selected chords</h4></div><span class="tag" id="matchCount">Tap chords above</span></div>
+   <div class="library" id="chordMatches"></div>
+  </div>
  </section>
 </main>
 <footer>UkeShelf · Your favourites are saved on this device.</footer>
 <script>
-let songs=[],chords=[];
+let songs=[],chords=[],selectedChords=[];
 let favourites=JSON.parse(localStorage.getItem("ukeshelf-favs")||"[]"),currentSong=null,fontSize=14;
 const $=id=>document.getElementById(id);
 function escapeHtml(str){return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function formatTabContent(text){return escapeHtml(text).replace(/^(=== .* ===)$/gm,'<span class="section-head">$1</span>').replace(/\[([A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?\d*\*?)\]/g,'<span class="chord">[$1]</span>')}
+function chordSvg(c){
+ let frets=c.frets.split("-").map(Number),fingers=c.fingers||["0","0","0","0"],start=c.startFret||1;
+ let xs=[18,34,50,66],topY=20,stepY=17,rows=4,bottomY=topY+rows*stepY;
+ let parts=[];
+ // Vertical strings
+ for(let x of xs)parts.push(`<line x1="${x}" y1="${topY}" x2="${x}" y2="${bottomY}" stroke="#7f96a3" stroke-width="1.4"/>`);
+ // Horizontal frets
+ for(let r=0;r<=rows;r++){let y=topY+r*stepY;parts.push(`<line x1="${xs[0]}" y1="${y}" x2="${xs[3]}" y2="${y}" stroke="${r===0&&start===1?"#f3f5f2":"#4d6473"}" stroke-width="${r===0&&start===1?3.6:1.2}"/>`);}
+ // Starting fret number when shifted
+ if(start>1)parts.push(`<text x="76" y="${topY+stepY*0.72}" fill="#a9bac3" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${start}</text>`);
+ // Barre pill
+ if(c.barre){
+  let row=c.barre.fret-start,cy=topY+(row+0.5)*stepY,x1=xs[c.barre.from]-6.5,x2=xs[c.barre.to]+6.5;
+  parts.push(`<rect x="${x1}" y="${cy-6.5}" width="${x2-x1}" height="13" rx="6.5" fill="#f3f5f2"/>`);
+  parts.push(`<text x="${(x1+x2)/2}" y="${cy+3.8}" text-anchor="middle" fill="#101a24" font-size="10" font-weight="800" font-family="system-ui,sans-serif">${c.barre.finger}</text>`);
+ }
+ // Open circles & finger dots
+ frets.forEach((f,i)=>{
+  let x=xs[i];
+  if(f===0){parts.push(`<circle cx="${x}" cy="10" r="3.4" fill="none" stroke="#a9bac3" stroke-width="1.5"/>`);return}
+  if(c.barre&&f===c.barre.fret&&i>=c.barre.from&&i<=c.barre.to)return;
+  let row=f-start,cy=topY+(row+0.5)*stepY,fg=fingers[i]&&fingers[i]!=="0"?fingers[i]:"";
+  parts.push(`<circle cx="${x}" cy="${cy}" r="6.8" fill="#f3f5f2"/>`);
+  if(fg)parts.push(`<text x="${x}" y="${cy+3.6}" text-anchor="middle" fill="#101a24" font-size="10" font-weight="800" font-family="system-ui,sans-serif">${fg}</text>`);
+ });
+ return `<svg class="chord-svg" viewBox="0 0 88 94" aria-hidden="true">${parts.join("")}</svg>`;
+}
 function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function renderLibrary(){let q=$("search").value.toLowerCase(),d=$("difficulty").value,f=$("filter").value;let list=songs.filter(s=>(!q||(s.title+" "+s.artist+" "+s.style).toLowerCase().includes(q))&&(!d||s.level===d)&&(f==="all"||favourites.includes(s.id)));$("count").textContent=list.length+" tabs";$("libraryGrid").innerHTML=list.map(s=>`<article class="song"><h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.artist)}</p><div class="meta"><span class="tag">${escapeHtml(s.level)}</span><span class="tag">${escapeHtml(s.style)}</span></div><p>${escapeHtml(s.desc)}</p><div class="actions"><button class="primary" onclick="openSong(${s.id})">${s.style==="Chords"?"Open chords":"Open tab"}</button><button onclick="toggleFav(${s.id})">${favourites.includes(s.id)?"★":"☆"}</button></div></article>`).join("")||'<p style="color:var(--muted)">No tabs found. Try another search.</p>'}
-function renderChords(){$("chordGrid").innerHTML=chords.map(c=>`<div class="chordbox"><b>${escapeHtml(c.name)}</b><small>G · C · E · A</small><strong>${escapeHtml(c.frets).split("-").join(" · ")}</strong><small>frets</small></div>`).join("")}
-function toggleFav(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];localStorage.setItem("ukeshelf-favs",JSON.stringify(favourites));renderLibrary()}
+function songCardHtml(s){return `<article class="song"><h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.artist)}</p><div class="meta"><span class="tag">${escapeHtml(s.level)}</span><span class="tag">${escapeHtml(s.style)}</span></div><p>${escapeHtml(s.desc)}</p><div class="actions"><button class="primary" onclick="openSong(${s.id})">${s.style==="Chords"?"Open chords":"Open tab"}</button><button onclick="toggleFav(${s.id})">${favourites.includes(s.id)?"★":"☆"}</button></div></article>`}
+function renderLibrary(){let q=$("search").value.toLowerCase(),d=$("difficulty").value,f=$("filter").value;let list=songs.filter(s=>(!q||(s.title+" "+s.artist+" "+s.style).toLowerCase().includes(q))&&(!d||s.level===d)&&(f==="all"||favourites.includes(s.id)));$("count").textContent=list.length+" tabs";$("libraryGrid").innerHTML=list.map(songCardHtml).join("")||'<p style="color:var(--muted)">No tabs found. Try another search.</p>'}
+function toggleChord(name){selectedChords=selectedChords.includes(name)?selectedChords.filter(c=>c!==name):[...selectedChords,name];renderChords();renderChordMatches()}
+function renderChords(){$("chordGrid").innerHTML=chords.map(c=>{let sel=selectedChords.includes(c.name);return `<button type="button" class="chordbox${sel?" selected":""}" aria-pressed="${sel}" onclick="toggleChord('${c.name}')"><b>${escapeHtml(c.name)}</b>${chordSvg(c)}<small>${escapeHtml(c.frets).split("-").join(" · ")}</small></button>`}).join("")}
+function renderChordMatches(){
+ $("clearChords").style.display=selectedChords.length?"inline-block":"none";
+ if(!selectedChords.length){
+  $("selectedChordPills").innerHTML="<h4>Songs with selected chords</h4>";
+  $("matchCount").textContent="Tap chords above";
+  $("chordMatches").innerHTML='<p style="color:var(--muted);grid-column:1/-1;margin:0">Tap one or more chords above to see songs you can play using only those chords.</p>';
+  return;
+ }
+ $("selectedChordPills").innerHTML="<h4>Playable with:</h4>"+selectedChords.map(c=>`<span class="chord-pill">${escapeHtml(c)}</span>`).join("");
+ let matches=songs.filter(s=>Array.isArray(s.chords)&&s.chords.length>0&&s.chords.every(c=>selectedChords.includes(c)));
+ $("matchCount").textContent=matches.length+(matches.length===1?" song":" songs");
+ $("chordMatches").innerHTML=matches.map(songCardHtml).join("")||'<p style="color:var(--muted);grid-column:1/-1;margin:0">No songs use only those chords yet — tap a few more chords to unlock songs.</p>';
+}
+function toggleFav(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];localStorage.setItem("ukeshelf-favs",JSON.stringify(favourites));renderLibrary();if(selectedChords.length)renderChordMatches()}
 function openSong(id){currentSong=songs.find(s=>s.id===id);if(!currentSong)return;$("songTitle").textContent=currentSong.title;$("songMeta").textContent=currentSong.artist+" · "+currentSong.level+" · "+currentSong.style;$("songDesc").textContent=currentSong.desc;let body=Array.isArray(currentSong.lines)?currentSong.lines.join("\n"):(currentSong.tab||"");$("tabContent").innerHTML=formatTabContent(body);$("tabContent").style.fontSize=fontSize+"px";$("readerHint").textContent=currentSong.style==="Chords"?"Chords are highlighted in gold. Check the Chord guide tab for fingerings.":"Tab lines are shown A–E–C–G from top to bottom. Numbers indicate frets; 0 means play the open string.";showTab("reader")}
-window.openSong=openSong;window.toggleFav=toggleFav;
+window.openSong=openSong;window.toggleFav=toggleFav;window.toggleChord=toggleChord;
+$("clearChords").onclick=()=>{selectedChords=[];renderChords();renderChordMatches()};
 ["search","difficulty","filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderLibrary));
 $("backLibrary").onclick=()=>showTab("library");$("fontUp").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.min(22,fontSize+1))+"px"};$("fontDown").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.max(10,fontSize-1))+"px"};$("printTab").onclick=()=>window.print();
-async function loadLibrary(){try{let res=await fetch("./songs.json");if(!res.ok)throw new Error("HTTP "+res.status);let data=await res.json();songs=data.songs||[];chords=data.chords||[];renderChords();renderLibrary()}catch(e){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}
+async function loadLibrary(){try{let res=await fetch("./songs.json");if(!res.ok)throw new Error("HTTP "+res.status);let data=await res.json();songs=data.songs||[];chords=data.chords||[];renderChords();renderChordMatches();renderLibrary()}catch(e){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}
 loadLibrary();
 
 // Microphone tuner: autocorrelation pitch estimate and equal-tempered note mapping.
