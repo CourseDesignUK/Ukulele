@@ -1,18 +1,14 @@
 {
-  "id": "1-i-wont-back-down-chords-by-tom-petty-ultimate-guitar-com",
-  "title": "(1) I WONT BACK DOWN CHORDS by Tom Petty @ Ultimate-Guitar.Com",
-  "artist": "Unknown",
-  "style": "Chords",
-  "level": "Easy",
-  "key": "G",
-  "chords": [
+  "chords" : [
     "Em",
     "D",
     "G",
     "C"
   ],
-  "desc": "Key of G. Chords: Em, D, G, C.",
-  "lines": [
+  "title" : "I won't back down",
+  "artist" : "Tom Petty",
+  "id" : "1-i-wont-back-down-chords-by-tom-petty-ultimate-guitar-com",
+  "lines" : [
     "I Wont Back Down Chords by Tom Petty",
     "Di!culty: Absolute Beginner",
     "Tuning: E A D G B E",
@@ -87,5 +83,9 @@
     "No, I [Em]won't [D]back [G]down",
     "",
     "Page 3/3"
-  ]
+  ],
+  "level" : "Easy",
+  "style" : "Chords",
+  "desc" : "Key of G. Chords: Em, D, G, C.",
+  "key" : "G"
 }
