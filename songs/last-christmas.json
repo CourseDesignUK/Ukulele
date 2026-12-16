@@ -1,0 +1,41 @@
+{
+  "id": "last-christmas",
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "style": "Chords",
+  "level": "Beginner",
+  "key": "C",
+  "capo": 3,
+  "chords": [
+    "C",
+    "Am",
+    "Dm",
+    "G",
+    "F"
+  ],
+  "desc": "Key of C (original recording is in Eb / Capo 3). Chords: C, Am, Dm, G, F.",
+  "lines": [
+    "KEY: C   CAPO: 3 (to match original Eb recording)",
+    "CHORDS: [C] [Am] [Dm] [G] [F]",
+    "",
+    "=== CHORUS (x2) ===",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "",
+    "=== VERSE 1 ===",
+    "[C]   | [Am]  | [F]   | [G]",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "",
+    "=== CHORUS (x2) ===",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "",
+    "=== VERSE 2 ===",
+    "[C]   | [Am]  | [F]   | [G]",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "",
+    "=== CHORUS (x2) ===",
+    "[C]   | [Am]  | [Dm]  | [G]",
+    "[C]   | [Am]  | [Dm]  | [G]"
+  ]
+}

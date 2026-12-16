@@ -80,7 +80,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
 let songs=[],chords=[],selectedChords=[],lastJson="",chordsFrozen=true,rotateDismissed=false;
 let favourites=JSON.parse(localStorage.getItem("ukeshelf-favs")||"[]"),currentSong=null,fontSize=14;
 const $=id=>document.getElementById(id);
-function escapeHtml(str){return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function escapeHtml(str){return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function escapeAttr(str){return escapeHtml(str).replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
 function formatTabContent(text){return escapeHtml(text).replace(/^(=== .* ===)$/gm,'<span class="section-head">$1</span>').replace(/\[([A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?\d*\*?)\]/g,'<span class="chord">[$1]</span>')}
 function chordSvg(c){
  let frets=c.frets.split("-").map(Number),fingers=c.fingers||["0","0","0","0"],start=c.startFret||1;
@@ -118,7 +119,7 @@ function renderSongTable(list,emptyMsg){
   let showArtist=s.artist!==prevArtist;prevArtist=s.artist;
   let typeLabel=s.style==="Chords"?"Chords":"Tab";
   let fav=favourites.includes(s.id);
-  return `<tr><td class="song-artist">${showArtist?escapeHtml(s.artist):""}</td><td><button type="button" class="song-link" onclick="openSong(${s.id})">${escapeHtml(s.title)}</button></td><td class="song-type">${typeLabel}</td><td class="song-fav"><button type="button" class="fav-btn${fav?" on":""}" aria-label="Toggle favourite" onclick="toggleFav(${s.id})">${fav?"★":"☆"}</button></td></tr>`;
+  return `<tr><td class="song-artist">${showArtist?escapeHtml(s.artist):""}</td><td><button type="button" class="song-link" onclick="openSong('${escapeAttr(s.id)}')">${escapeHtml(s.title)}</button></td><td class="song-type">${typeLabel}</td><td class="song-fav"><button type="button" class="fav-btn${fav?" on":""}" aria-label="Toggle favourite" onclick="toggleFav('${escapeAttr(s.id)}')">${fav?"★":"☆"}</button></td></tr>`;
  }).join("");
  return `<table class="song-table"><thead><tr><th>Artist</th><th>Song</th><th>Type</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -193,7 +194,50 @@ $("dismissRotate").onclick=()=>{rotateDismissed=true;$("rotateBanner").classList
 $("backLibrary").onclick=()=>showTab("library");$("fontUp").onclick=()=>{fontSize=Math.min(22,fontSize+1);$("tabContent").style.fontSize=fontSize+"px";checkTabFit()};$("fontDown").onclick=()=>{fontSize=Math.max(10,fontSize-1);$("tabContent").style.fontSize=fontSize+"px";checkTabFit()};$("printTab").onclick=()=>window.print();
 window.addEventListener("resize",checkTabFit);
 window.addEventListener("orientationchange",()=>{rotateDismissed=false;setTimeout(checkTabFit,150)});
-async function loadLibrary(silent=false){try{let res=await fetch("./songs.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);let text=await res.text();if(text===lastJson)return;lastJson=text;let data=JSON.parse(text);songs=data.songs||[];chords=data.chords||[];renderChords();renderChordMatches();renderLibrary()}catch(e){if(!silent){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}}
+async function discoverSongFiles(bust){
+ let files=new Set();
+ try{
+  let idxRes=await fetch("./songs/index.json?t="+bust,{cache:"no-store"});
+  if(idxRes.ok){let list=await idxRes.json();if(Array.isArray(list))list.forEach(f=>files.add(f));}
+ }catch(_){}
+ // Also check GitHub repo contents so newly dropped files in songs/ auto-appear
+ try{
+  let ghRes=await fetch("https://api.github.com/repos/CourseDesignUK/Ukulele/contents/songs",{cache:"no-store"});
+  if(ghRes.ok){
+   let items=await ghRes.json();
+   if(Array.isArray(items))items.forEach(it=>{if(it.type==="file"&&it.name.endsWith(".json")&&it.name!=="index.json")files.add(it.name)});
+  }
+ }catch(_){}
+ return [...files];
+}
+async function loadLibrary(silent=false){
+ try{
+  let bust=Date.now();
+  let [chordRes,fileList]=await Promise.all([
+   fetch("./chords.json?t="+bust,{cache:"no-store"}),
+   discoverSongFiles(bust)
+  ]);
+  if(!chordRes.ok)throw new Error("chords.json HTTP "+chordRes.status);
+  let loadedChords=await chordRes.json();
+  let loadedSongs=(await Promise.all(fileList.map(async fname=>{
+   try{
+    let r=await fetch("./songs/"+encodeURIComponent(fname)+"?t="+bust,{cache:"no-store"});
+    if(!r.ok)return null;
+    let s=await r.json();
+    if(!s.id)s.id=fname.replace(/\.json$/i,"");
+    return s;
+   }catch(_){return null}
+  }))).filter(Boolean);
+  let sig=JSON.stringify({c:loadedChords,s:loadedSongs});
+  if(sig===lastJson)return;
+  lastJson=sig;
+  chords=loadedChords;
+  songs=loadedSongs;
+  renderChords();renderChordMatches();renderLibrary();
+ }catch(e){
+  if(!silent){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>chords.json</code> / <code>songs/</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}
+ }
+}
 loadLibrary();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadLibrary(true)});
 window.addEventListener("focus",()=>loadLibrary(true));
