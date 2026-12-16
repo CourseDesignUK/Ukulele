@@ -49,7 +49,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
  </section>
  <section id="library" class="view">
   <div class="card">
-   <div class="reader-top"><div><h3>Tab library</h3><p class="sub">Starter collection of practice tabs, traditional melodies, and simple chord charts.</p></div><span class="tag" id="count">12 tabs</span></div>
+   <div class="reader-top"><div><h3>Tab library</h3><p class="sub">Starter collection of practice tabs, traditional melodies, and simple chord charts.</p></div><div style="display:flex;align-items:center;gap:8px"><button id="refreshLib" style="padding:5px 10px;font-size:12px">↻ Refresh</button><span class="tag" id="count">Loading…</span></div></div>
    <div class="searchrow"><input id="search" placeholder="Search titles, artists, styles or difficulty…"><select id="difficulty"><option value="">All levels</option><option>Beginner</option><option>Easy</option><option>Intermediate</option></select><select id="filter"><option value="all">All tabs</option><option value="favourites">Favourites</option></select></div>
    <div class="library" id="libraryGrid"></div>
   </div>
@@ -403,6 +403,7 @@ async function loadLibrary(silent=false){
   if(!silent){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>chords.json</code> / <code>songs/</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}
  }
 }
+$("refreshLib").onclick=async()=>{let btn=$("refreshLib");btn.disabled=true;btn.textContent="↻ Refreshing…";lastJson="";await loadLibrary(false);btn.textContent="↻ Refresh";btn.disabled=false};
 loadLibrary();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadLibrary(true)});
 window.addEventListener("focus",()=>loadLibrary(true));
