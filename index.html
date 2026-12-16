@@ -18,11 +18,11 @@ main{max-width:1180px;margin:auto;padding:8px 22px 60px}.hero{display:flex;justi
 .controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hint{color:var(--muted);font-size:12px;margin-top:12px}
 .searchrow{display:flex;gap:10px;margin-bottom:16px}.searchrow input,.searchrow select,input,select{background:#0e1922;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;font:inherit;min-width:0}.searchrow input{flex:1}
 .library{width:100%}.song-table{width:100%;border-collapse:collapse;font-size:14px}.song-table th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 10px 9px;border-bottom:1px solid var(--line);font-weight:700}.song-table td{padding:11px 10px;border-bottom:1px solid #243642;vertical-align:middle}.song-table tbody tr:hover{background:rgba(155,227,194,.06)}.song-artist{font-weight:700;color:var(--ink)}.song-link{background:none;border:0;padding:0;margin:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.song-link:hover{color:var(--mint)}.song-type{color:var(--ink);white-space:nowrap;width:72px}.song-fav{width:38px;text-align:right}.fav-btn{background:none;border:0;padding:4px 6px;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.fav-btn.on{color:var(--gold)}.fav-btn:hover{border-color:transparent;color:var(--gold)}.tag{font-size:11px;border-radius:99px;background:var(--panel2);padding:4px 8px;color:var(--muted)}
-.reader-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.reader h2{margin:0;font-size:26px}.reader pre{white-space:pre-wrap;overflow:auto;background:#0b141c;border:1px solid var(--line);border-radius:14px;padding:18px;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.chord{color:var(--gold);font-weight:800}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.reader h2{margin:0;font-size:22px;line-height:1.15}.reader-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b141c;border:1px solid var(--line);border-radius:14px;margin-top:10px}.reader-chords{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#0f1c26;border-bottom:1px solid var(--line)}.reader-chords.frozen{position:sticky;top:0;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.35)}.mini-chord{flex:0 0 auto;background:#0b141c;border:1px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;width:68px}.mini-chord b{display:block;font-size:13px;color:var(--mint);line-height:1.1}.mini-chord .chord-svg{max-width:58px;margin:auto}.reader pre{margin:0;white-space:pre-wrap;overflow-x:auto;padding:14px 16px;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.reader pre.is-tab{white-space:pre;overflow-x:auto}.chord{color:var(--gold);font-weight:800}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.reader-tools button{padding:6px 10px;font-size:13px}.rotate-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:#2a2414;border:1px solid var(--gold);color:var(--gold);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:600;margin-top:8px}.rotate-banner.show{display:flex}.rotate-banner button{background:none;border:0;color:var(--gold);font-size:16px;padding:0 4px;cursor:pointer}
 .chordgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}.chordbox:hover{border-color:var(--mint);transform:translateY(-1px)}.chordbox.selected{border-color:var(--mint);background:#142829;box-shadow:0 0 0 1px var(--mint)}.chordbox.selected::after{content:"✓";position:absolute;top:4px;right:4px;width:15px;height:15px;border-radius:99px;background:var(--mint);color:#10221d;font-size:10px;font-weight:900;display:grid;place-items:center}.chordbox b{font-size:15px;line-height:1.1;color:var(--mint)}.chordbox small{display:block;color:var(--muted);font-size:10px}.chord-svg{width:100%;max-width:74px;height:auto;display:block}.chord-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}.chord-filter-bar h4{margin:0;font-size:14px}.chord-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chord-pill{font-size:11px;font-weight:700;border-radius:99px;background:#142829;border:1px solid #477663;color:var(--mint);padding:2px 8px}.clear-btn{font-size:12px;padding:5px 10px;border-radius:9px}
 footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}header{align-items:flex-start;flex-direction:column;padding:14px 14px 10px;gap:10px}nav{width:100%}nav button{flex:1;padding:8px 10px;font-size:13px}}
-@media(max-width:500px){.searchrow{flex-direction:column}.card{padding:12px}.chordgrid{grid-template-columns:repeat(5,1fr);gap:5px}.chordbox{padding:5px 2px;border-radius:9px}.chordbox b{font-size:13px}.chordbox small{display:none}.chord-svg{max-width:56px}.song-table{font-size:13px}.song-table th,.song-table td{padding:9px 6px}main{padding:4px 10px 36px}}
+@media(max-width:800px){html,body{height:100dvh;overflow:hidden}body{display:flex;flex-direction:column}main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;width:100%;padding:4px 10px 10px}.view.active{flex:1;min-height:0;display:flex;flex-direction:column}.view.active>.card,.view.active>.grid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}.card.reader{overflow:hidden;display:flex;flex-direction:column;padding:10px}body.reading header,body.reading .hero,body.reading footer{display:none}body.reading main{padding:0}body.reading .card.reader{border-radius:0;border:0;height:100%}footer{display:none}.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column;margin:6px 0 10px}header{align-items:flex-start;flex-direction:column;padding:10px 12px 6px;gap:8px}nav{width:100%}nav button{flex:1;padding:8px 10px;font-size:13px}}
+@media(max-width:500px){.searchrow{flex-direction:column;gap:6px;margin-bottom:10px}.card{padding:10px}.chordgrid{grid-template-columns:repeat(5,1fr);gap:5px}.chordbox{padding:5px 2px;border-radius:9px}.chordbox b{font-size:13px}.chordbox small{display:none}.chord-svg{max-width:56px}.song-table{font-size:13px}.song-table th,.song-table td{padding:9px 6px}.reader h2{font-size:18px}.reader-scroll{border-radius:10px;margin-top:8px}.reader pre{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -55,7 +55,17 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
   </div>
  </section>
  <section id="reader" class="view">
-  <div class="card reader"><div class="reader-top"><div><div class="sub" id="songMeta">TAB</div><h2 id="songTitle">Song title</h2></div><div class="reader-tools"><button id="backLibrary">← Library</button><button id="fontDown">A−</button><button id="fontUp">A+</button><button id="printTab">Print</button></div></div><p class="sub" id="songDesc" style="margin-top:12px"></p><pre id="tabContent"></pre><div class="hint" id="readerHint">Tab lines are shown A–E–C–G from top to bottom. Numbers indicate frets; 0 means play the open string.</div></div>
+  <div class="card reader">
+   <div class="reader-top">
+    <div><div class="sub" id="songMeta" style="margin:0">TAB</div><h2 id="songTitle">Song title</h2></div>
+    <div class="reader-tools"><button id="backLibrary">← Back</button><button id="freezeBtn" class="active" style="display:none">📌 Frozen</button><button id="fontDown">A−</button><button id="fontUp">A+</button><button id="printTab">Print</button></div>
+   </div>
+   <div class="rotate-banner" id="rotateBanner"><span>↻ Turn your phone sideways (landscape) so all 4 tab strings fit on one line.</span><button type="button" id="dismissRotate" aria-label="Dismiss">×</button></div>
+   <div class="reader-scroll" id="readerScroll">
+    <div class="reader-chords frozen" id="readerChords" style="display:none"></div>
+    <pre id="tabContent"></pre>
+   </div>
+  </div>
  </section>
  <section id="chords" class="view">
   <div class="card">
@@ -67,7 +77,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
 </main>
 <footer>Ciren Uke Group · Your favourites are saved on this device.</footer>
 <script>
-let songs=[],chords=[],selectedChords=[],lastJson="";
+let songs=[],chords=[],selectedChords=[],lastJson="",chordsFrozen=true,rotateDismissed=false;
 let favourites=JSON.parse(localStorage.getItem("ukeshelf-favs")||"[]"),currentSong=null,fontSize=14;
 const $=id=>document.getElementById(id);
 function escapeHtml(str){return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -99,7 +109,7 @@ function chordSvg(c){
  });
  return `<svg class="chord-svg" viewBox="0 0 88 94" aria-hidden="true">${parts.join("")}</svg>`;
 }
-function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));let hero=document.querySelector(".hero");if(hero)hero.style.display=id==="tuner"?"":"none";if(id==="library"||id==="chords")loadLibrary(true);}
+function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.body.classList.toggle("reading",id==="reader");let hero=document.querySelector(".hero");if(hero)hero.style.display=id==="tuner"?"":"none";if(id==="library"||id==="chords")loadLibrary(true);if(id==="reader")checkTabFit();}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function renderSongTable(list,emptyMsg){
  if(!list.length)return `<p style="color:var(--muted);margin:6px 0 0">${emptyMsg}</p>`;
@@ -129,11 +139,60 @@ function renderChordMatches(){
  $("chordMatches").innerHTML=renderSongTable(matches,"No songs use only those chords yet — tap a few more chords.");
 }
 function toggleFav(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];localStorage.setItem("ukeshelf-favs",JSON.stringify(favourites));renderLibrary();if(selectedChords.length)renderChordMatches()}
-function openSong(id){currentSong=songs.find(s=>s.id===id);if(!currentSong)return;$("songTitle").textContent=currentSong.title;$("songMeta").textContent=currentSong.artist+" · "+currentSong.level+" · "+currentSong.style;$("songDesc").textContent=currentSong.desc;let body=Array.isArray(currentSong.lines)?currentSong.lines.join("\n"):(currentSong.tab||"");$("tabContent").innerHTML=formatTabContent(body);$("tabContent").style.fontSize=fontSize+"px";$("readerHint").textContent=currentSong.style==="Chords"?"Chords are highlighted in gold. Check the Chord guide tab for fingerings.":"Tab lines are shown A–E–C–G from top to bottom. Numbers indicate frets; 0 means play the open string.";showTab("reader")}
+function getSongChords(song,body){
+ if(Array.isArray(song.chords)&&song.chords.length)return song.chords;
+ let found=[];let m;let re=/\[([A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?\d*)\]/g;
+ while((m=re.exec(body))!==null){if(!found.includes(m[1]))found.push(m[1])}
+ return found;
+}
+function checkTabFit(){
+ let pre=$("tabContent"),banner=$("rotateBanner");
+ if(!currentSong||currentSong.style==="Chords"){banner.classList.remove("show");return}
+ // Try fitting all 4 tab strings onto 1 line by auto-scaling down to 9.5px if needed
+ let targetSize=fontSize;
+ pre.style.fontSize=targetSize+"px";
+ while(pre.scrollWidth>pre.clientWidth&&targetSize>9.5){targetSize-=0.5;pre.style.fontSize=targetSize+"px"}
+ let needsRotate=pre.scrollWidth>pre.clientWidth+2&&window.innerHeight>window.innerWidth;
+ banner.classList.toggle("show",needsRotate&&!rotateDismissed);
+}
+function updateFreezeUi(){
+ $("readerChords").classList.toggle("frozen",chordsFrozen);
+ $("freezeBtn").classList.toggle("active",chordsFrozen);
+ $("freezeBtn").textContent=chordsFrozen?"📌 Frozen":"📌 Freeze";
+}
+function openSong(id){
+ currentSong=songs.find(s=>s.id===id);if(!currentSong)return;
+ rotateDismissed=false;
+ $("songTitle").textContent=currentSong.title;
+ $("songMeta").textContent=currentSong.artist+" · "+(currentSong.style==="Chords"?"Chords":"Tab");
+ let body=Array.isArray(currentSong.lines)?currentSong.lines.join("\n"):(currentSong.tab||"");
+ let isTab=currentSong.style!=="Chords";
+ let pre=$("tabContent");
+ pre.classList.toggle("is-tab",isTab);
+ pre.innerHTML=formatTabContent(body);
+ pre.style.fontSize=fontSize+"px";
+ let used=getSongChords(currentSong,body).map(n=>chords.find(c=>c.name===n)).filter(Boolean);
+ if(used.length){
+  $("readerChords").innerHTML=used.map(c=>`<div class="mini-chord"><b>${escapeHtml(c.name)}</b>${chordSvg(c)}</div>`).join("");
+  $("readerChords").style.display="flex";
+  $("freezeBtn").style.display="inline-block";
+  updateFreezeUi();
+ }else{
+  $("readerChords").style.display="none";
+  $("freezeBtn").style.display="none";
+ }
+ $("readerScroll").scrollTop=0;
+ showTab("reader");
+ requestAnimationFrame(checkTabFit);
+}
 window.openSong=openSong;window.toggleFav=toggleFav;window.toggleChord=toggleChord;
 $("clearChords").onclick=()=>{selectedChords=[];renderChords();renderChordMatches()};
+$("freezeBtn").onclick=()=>{chordsFrozen=!chordsFrozen;updateFreezeUi()};
+$("dismissRotate").onclick=()=>{rotateDismissed=true;$("rotateBanner").classList.remove("show")};
 ["search","difficulty","filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderLibrary));
-$("backLibrary").onclick=()=>showTab("library");$("fontUp").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.min(22,fontSize+1))+"px"};$("fontDown").onclick=()=>{$("tabContent").style.fontSize=(fontSize=Math.max(10,fontSize-1))+"px"};$("printTab").onclick=()=>window.print();
+$("backLibrary").onclick=()=>showTab("library");$("fontUp").onclick=()=>{fontSize=Math.min(22,fontSize+1);$("tabContent").style.fontSize=fontSize+"px";checkTabFit()};$("fontDown").onclick=()=>{fontSize=Math.max(10,fontSize-1);$("tabContent").style.fontSize=fontSize+"px";checkTabFit()};$("printTab").onclick=()=>window.print();
+window.addEventListener("resize",checkTabFit);
+window.addEventListener("orientationchange",()=>{rotateDismissed=false;setTimeout(checkTabFit,150)});
 async function loadLibrary(silent=false){try{let res=await fetch("./songs.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);let text=await res.text();if(text===lastJson)return;lastJson=text;let data=JSON.parse(text);songs=data.songs||[];chords=data.chords||[];renderChords();renderChordMatches();renderLibrary()}catch(e){if(!silent){$("count").textContent="Load error";$("libraryGrid").innerHTML='<p style="color:var(--muted)">Could not load <code>songs.json</code>. Serve this folder over HTTP (or GitHub Pages) rather than opening the file directly.</p>'}}}
 loadLibrary();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadLibrary(true)});
