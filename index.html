@@ -18,7 +18,7 @@ main{max-width:1180px;margin:auto;padding:8px 22px 60px}.hero{display:flex;justi
 .controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hint{color:var(--muted);font-size:12px;margin-top:12px}
 .searchrow{display:flex;gap:10px;margin-bottom:16px}.searchrow input,.searchrow select,input,select{background:#0e1922;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 12px;font:inherit;min-width:0}.searchrow input{flex:1}
 .library{width:100%}.song-table{width:100%;border-collapse:collapse;font-size:14px}.song-table th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 10px 9px;border-bottom:1px solid var(--line);font-weight:700}.song-table td{padding:11px 10px;border-bottom:1px solid #243642;vertical-align:middle}.song-table tbody tr:hover{background:rgba(155,227,194,.06)}.song-artist{font-weight:700;color:var(--ink)}.song-link{background:none;border:0;padding:0;margin:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.song-link:hover{color:var(--mint)}.song-type{color:var(--ink);white-space:nowrap;width:72px}.song-fav{width:38px;text-align:right}.fav-btn{background:none;border:0;padding:4px 6px;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.fav-btn.on{color:var(--gold)}.fav-btn:hover{border-color:transparent;color:var(--gold)}.tag{font-size:11px;border-radius:99px;background:var(--panel2);padding:4px 8px;color:var(--muted)}
-.reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.reader h2{margin:0;font-size:22px;line-height:1.15}.reader-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b141c;border:1px solid var(--line);border-radius:14px;margin-top:10px}.reader-chords{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#0f1c26;border-bottom:1px solid var(--line)}.reader-chords.frozen{position:sticky;top:0;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.35)}.mini-chord{flex:0 0 auto;background:#0b141c;border:1px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;width:68px}.mini-chord b{display:block;font-size:13px;color:var(--mint);line-height:1.1}.mini-chord .chord-svg{max-width:58px;margin:auto}.reader pre{margin:0;white-space:pre-wrap;overflow-x:auto;padding:14px 16px;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.reader pre.is-tab{white-space:pre;overflow-x:auto}.chord{color:var(--gold);font-weight:800;border-radius:5px;padding:0 2px;transition:background .15s,color .15s}.chord.now{background:var(--mint);color:#101a24;box-shadow:0 0 0 2px var(--mint)}.chord.next{outline:1px dashed var(--gold)}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.reader-tools button{padding:6px 10px;font-size:13px}.listen-bar{display:none;align-items:center;justify-content:space-between;gap:8px;background:#102224;border:1px solid #477663;color:var(--mint);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:600;margin-top:8px}.listen-bar.show{display:flex}.listen-bar small{color:var(--muted);font-weight:500}.rotate-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:#2a2414;border:1px solid var(--gold);color:var(--gold);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:600;margin-top:8px}.rotate-banner.show{display:flex}.rotate-banner button{background:none;border:0;color:var(--gold);font-size:16px;padding:0 4px;cursor:pointer}
+.reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.reader h2{margin:0;font-size:22px;line-height:1.15}.reader-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b141c;border:1px solid var(--line);border-radius:14px;margin-top:10px}.reader-chords{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#0f1c26;border-bottom:1px solid var(--line)}.reader-chords.frozen{position:sticky;top:0;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.35)}.mini-chord{flex:0 0 auto;background:#0b141c;border:1px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;width:68px;transition:border-color .15s,background .15s,transform .15s}.mini-chord.active-chord{border-color:var(--mint);background:#15312f;box-shadow:0 0 0 1px var(--mint);transform:translateY(-1px)}.mini-chord b{display:block;font-size:13px;color:var(--mint);line-height:1.1}.mini-chord .chord-svg{max-width:58px;margin:auto}.reader pre{margin:0;white-space:pre-wrap;overflow-x:auto;padding:14px 16px 45vh;color:#d9eee4;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}.reader pre.is-tab{white-space:pre;overflow-x:auto}.song-line{display:block;border-radius:6px;padding:0 6px;margin:0 -6px;transition:background .15s}.song-line.active-line{background:rgba(155,227,194,.13);box-shadow:inset 3px 0 0 var(--mint)}.chord{color:var(--gold);font-weight:800;border-radius:5px;padding:0 3px;transition:background .15s,color .15s}.chord.now{background:var(--mint);color:#101a24;box-shadow:0 0 0 2px var(--mint),0 0 10px rgba(155,227,194,.55)}.chord.next{outline:1px dashed var(--gold)}.section-head{color:var(--mint);font-weight:700}.reader-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.reader-tools button{padding:6px 10px;font-size:13px}.listen-bar,.metro-bar,.score-card{display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600;margin-top:8px}.listen-bar{background:#102224;border:1px solid #477663;color:var(--mint)}.listen-bar.show,.metro-bar.show,.score-card.show{display:flex}.listen-bar small{color:var(--muted);font-weight:500}.metro-bar{background:#13212c;border:1px solid var(--line);color:var(--ink)}.metro-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.metro-controls button{padding:4px 9px;font-size:12px;border-radius:8px}.metro-dots{display:flex;gap:5px;align-items:center}.metro-dot{width:10px;height:10px;border-radius:99px;background:#2b3f4d;transition:transform .08s,background .08s}.metro-dot.on{background:var(--mint);transform:scale(1.25)}.metro-dot.on.accent{background:var(--gold);transform:scale(1.35)}.metro-slider{width:95px;accent-color:var(--mint);padding:0;border:0;background:transparent}.score-card{background:linear-gradient(135deg,#132c28,#192836);border:1px solid var(--mint);color:var(--ink);padding:10px 12px}.score-big{font-size:24px;font-weight:900;color:var(--mint);line-height:1}.score-meta{color:var(--muted);font-size:12px;font-weight:500}.rotate-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:#2a2414;border:1px solid var(--gold);color:var(--gold);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:600;margin-top:8px}.rotate-banner.show{display:flex}.rotate-banner button{background:none;border:0;color:var(--gold);font-size:16px;padding:0 4px;cursor:pointer}
 .chordgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.chordbox{background:#0d151d;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}.chordbox:hover{border-color:var(--mint);transform:translateY(-1px)}.chordbox.selected{border-color:var(--mint);background:#142829;box-shadow:0 0 0 1px var(--mint)}.chordbox.selected::after{content:"✓";position:absolute;top:4px;right:4px;width:15px;height:15px;border-radius:99px;background:var(--mint);color:#10221d;font-size:10px;font-weight:900;display:grid;place-items:center}.chordbox b{font-size:15px;line-height:1.1;color:var(--mint)}.chordbox small{display:block;color:var(--muted);font-size:10px}.chord-svg{width:100%;max-width:74px;height:auto;display:block}.chord-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}.chord-filter-bar h4{margin:0;font-size:14px}.chord-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chord-pill{font-size:11px;font-weight:700;border-radius:99px;background:#142829;border:1px solid #477663;color:var(--mint);padding:2px 8px}.clear-btn{font-size:12px;padding:5px 10px;border-radius:9px}
 footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:12px}
 @media(max-width:800px){html,body{height:100dvh;overflow:hidden}body{display:flex;flex-direction:column}main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;width:100%;padding:4px 10px 10px}.view.active{flex:1;min-height:0;display:flex;flex-direction:column}.view.active>.card,.view.active>.grid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}.card.reader{overflow:hidden;display:flex;flex-direction:column;padding:10px}body.reading header,body.reading .hero,body.reading footer{display:none}body.reading main{padding:0}body.reading .card.reader{border-radius:0;border:0;height:100%}footer{display:none}.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column;margin:6px 0 10px}header{align-items:flex-start;flex-direction:column;padding:10px 12px 6px;gap:8px}nav{width:100%}nav button{flex:1;padding:8px 10px;font-size:13px}}
@@ -58,9 +58,25 @@ footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:var(--muted);fon
   <div class="card reader">
    <div class="reader-top">
     <div><div class="sub" id="songMeta" style="margin:0">TAB</div><h2 id="songTitle">Song title</h2></div>
-    <div class="reader-tools"><button id="backLibrary">← Back</button><button id="scrollBtn">▶ Scroll</button><button id="speedBtn" style="display:none">1×</button><button id="listenBtn" style="display:none">🎤 Follow</button><button id="freezeBtn" class="active" style="display:none">📌 Frozen</button><button id="fontDown">A−</button><button id="fontUp">A+</button><button id="printTab">Print</button></div>
+    <div class="reader-tools"><button id="backLibrary">← Back</button><button id="scrollBtn">▶ Scroll</button><button id="speedBtn" style="display:none">1×</button><button id="listenBtn" style="display:none">🎤 Follow</button><button id="metroBtn">♩ Metro</button><button id="freezeBtn" class="active" style="display:none">📌 Frozen</button><button id="fontDown">A−</button><button id="fontUp">A+</button><button id="printTab">Print</button></div>
+   </div>
+   <div class="metro-bar" id="metroBar">
+    <div class="metro-controls">
+     <button id="metroToggle" class="primary">▶ Start</button>
+     <button id="metroMinus">−</button>
+     <strong id="metroBpmLabel" style="min-width:62px;text-align:center">100 BPM</strong>
+     <button id="metroPlus">+</button>
+     <input type="range" id="metroSlider" class="metro-slider" min="40" max="200" value="100">
+     <button id="metroTap">Tap</button>
+     <button id="metroSig">4/4</button>
+    </div>
+    <div class="metro-dots" id="metroDots"></div>
    </div>
    <div class="listen-bar" id="listenBar"><span id="listenStatus">🎤 Listening for chords…</span><small>Tap any chord in the song to jump</small></div>
+   <div class="score-card" id="scoreCard">
+    <div style="display:flex;align-items:center;gap:12px"><span class="score-big" id="scoreValue">90%</span><div><div id="scoreTitle" style="font-weight:700">Great job!</div><div class="score-meta" id="scoreDetail"></div></div></div>
+    <div style="display:flex;gap:6px"><button id="scoreReplay" class="primary" style="padding:5px 10px;font-size:12px">Play again</button><button id="scoreClose" style="padding:5px 9px;font-size:12px">×</button></div>
+   </div>
    <div class="rotate-banner" id="rotateBanner"><span>↻ Turn your phone sideways (landscape) so all 4 tab strings fit on one line.</span><button type="button" id="dismissRotate" aria-label="Dismiss">×</button></div>
    <div class="reader-scroll" id="readerScroll">
     <div class="reader-chords frozen" id="readerChords" style="display:none"></div>
@@ -83,7 +99,15 @@ let favourites=JSON.parse(localStorage.getItem("ukeshelf-favs")||"[]"),currentSo
 const $=id=>document.getElementById(id);
 function escapeHtml(str){return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function escapeAttr(str){return escapeHtml(str).replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
-function formatTabContent(text){let ci=0;return escapeHtml(text).replace(/^(=== .* ===)$/gm,'<span class="section-head">$1</span>').replace(/\[([A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?\d*(?:\/[A-G][#b♯♭]?)?)\*?\]/g,(m,c)=>`<span class="chord" data-ci="${ci++}" data-chord="${c}">${m}</span>`)}
+function formatTabContent(text){
+ let ci=0;
+ return text.split("\n").map(line=>{
+  let esc=escapeHtml(line);
+  if(/^=== .* ===$/.test(esc))return `<span class="song-line"><span class="section-head">${esc}</span></span>`;
+  let html=esc.replace(/\[([A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?\d*(?:\/[A-G][#b♯♭]?)?)\*?\]/g,(m,c)=>`<span class="chord" data-ci="${ci++}" data-chord="${c}">${m}</span>`);
+  return `<span class="song-line">${html||" "}</span>`;
+ }).join("");
+}
 function chordSvg(c){
  let frets=c.frets.split("-").map(Number),fingers=c.fingers||["0","0","0","0"],start=c.startFret||1;
  let xs=[18,34,50,66],topY=20,stepY=17,rows=4,bottomY=topY+rows*stepY;
@@ -111,7 +135,7 @@ function chordSvg(c){
  });
  return `<svg class="chord-svg" viewBox="0 0 88 94" aria-hidden="true">${parts.join("")}</svg>`;
 }
-function showTab(id){if(id!=="reader"){stopAutoScroll();stopChordListen();}document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.body.classList.toggle("reading",id==="reader");let hero=document.querySelector(".hero");if(hero)hero.style.display=id==="tuner"?"":"none";if(id==="library"||id==="chords")loadLibrary(true);if(id==="reader")checkTabFit();}
+function showTab(id){if(id!=="reader"){stopAutoScroll();stopChordListen(false);stopMetronome();}document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.body.classList.toggle("reading",id==="reader");let hero=document.querySelector(".hero");if(hero)hero.style.display=id==="tuner"?"":"none";if(id==="library"||id==="chords")loadLibrary(true);if(id==="reader")checkTabFit();}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function renderSongTable(list,emptyMsg){
  if(!list.length)return `<p style="color:var(--muted);margin:6px 0 0">${emptyMsg}</p>`;
@@ -182,7 +206,7 @@ function openSong(id){
  pre.style.fontSize=fontSize+"px";
  let used=getSongChords(currentSong,body).map(n=>chords.find(c=>c.name===n)).filter(Boolean);
  if(used.length){
-  $("readerChords").innerHTML=used.map(c=>`<div class="mini-chord"><b>${escapeHtml(c.name)}</b>${chordSvg(c)}</div>`).join("");
+  $("readerChords").innerHTML=used.map(c=>`<div class="mini-chord" data-mc="${escapeAttr(c.name)}"><b>${escapeHtml(c.name)}</b>${chordSvg(c)}</div>`).join("");
   $("readerChords").style.display="flex";
   $("freezeBtn").style.display="inline-block";
   $("listenBtn").style.display="inline-block";
@@ -192,7 +216,8 @@ function openSong(id){
   $("freezeBtn").style.display="none";
   $("listenBtn").style.display="none";
  }
- stopAutoScroll();stopChordListen();
+ stopAutoScroll();stopChordListen(false);stopMetronome();
+ $("scoreCard").classList.remove("show");
  $("readerScroll").scrollTop=0;
  showTab("reader");
  requestAnimationFrame(checkTabFit);
@@ -232,9 +257,10 @@ $("speedBtn").onclick=()=>{
  $("speedBtn").textContent=scrollSpeeds[scrollSpeedIdx].label;
 };
 
-// Live microphone chord-listening auto-scroll (FFT 12-bin chromagram + chord templates)
+// Live microphone chord-listening auto-scroll (FFT 12-bin chromagram + chord templates + accuracy score)
 let listenCtx=null,listenStream=null,listenAnalyser=null,listenRaf=null,listenFreq=null;
-let chordEls=[],chordIdx=0,lastAdvanceTs=0,stableChord="",stableCount=0;
+let chordEls=[],chordIdx=0,lastAdvanceTs=0,stableChord="",stableCount=0,finishTimer=null;
+let listenStats={matched:0,direct:0,skipped:0,claritySum:0,total:0};
 const pcMap={C:0,"C#":1,"C♯":1,Db:1,"D♭":1,D:2,"D#":3,"D♯":3,Eb:3,"E♭":3,E:4,F:5,"F#":6,"F♯":6,Gb:6,"G♭":6,G:7,"G#":8,"G♯":8,Ab:8,"A♭":8,A:9,"A#":10,"A♯":10,Bb:10,"B♭":10,B:11};
 function chordPitchClasses(name){
  let m=name.match(/^([A-G][#b♯♭]?)(.*)$/);if(!m)return null;
@@ -252,29 +278,57 @@ function chordPitchClasses(name){
  return iv.map(x=>(root+x)%12);
 }
 function highlightChordAt(idx,shouldScroll=true){
- chordEls.forEach(el=>{el.classList.remove("now","next")});
+ chordEls.forEach(el=>el.classList.remove("now","next"));
+ $("tabContent").querySelectorAll(".song-line.active-line").forEach(el=>el.classList.remove("active-line"));
+ $("readerChords").querySelectorAll(".mini-chord.active-chord").forEach(el=>el.classList.remove("active-chord"));
  if(!chordEls.length)return;
  chordIdx=Math.max(0,Math.min(idx,chordEls.length-1));
  let cur=chordEls[chordIdx];
  cur.classList.add("now");
+ let lineEl=cur.closest(".song-line");
+ if(lineEl)lineEl.classList.add("active-line");
  if(chordIdx+1<chordEls.length)chordEls[chordIdx+1].classList.add("next");
+ let curName=cur.dataset.chord;
+ let mc=$("readerChords").querySelector(`.mini-chord[data-mc="${CSS.escape(curName)}"]`);
+ if(mc){mc.classList.add("active-chord");mc.scrollIntoView({behavior:"smooth",inline:"nearest",block:"nearest"})}
  if(shouldScroll){
-  let sc=$("readerScroll"),barH=$("readerChords").offsetHeight||0;
-  let targetTop=cur.offsetTop-barH-sc.clientHeight*0.28;
+  let sc=$("readerScroll"),bar=$("readerChords");
+  let barH=(bar.style.display!=="none"&&bar.classList.contains("frozen"))?bar.offsetHeight:0;
+  let scRect=sc.getBoundingClientRect(),curRect=(lineEl||cur).getBoundingClientRect();
+  let visibleH=Math.max(120,sc.clientHeight-barH);
+  let curTopInContent=sc.scrollTop+(curRect.top-scRect.top);
+  // Keep active line in the top 3rd of the visible song window
+  let targetTop=curTopInContent-barH-visibleH*0.18;
   sc.scrollTo({top:Math.max(0,targetTop),behavior:"smooth"});
  }
- let curName=cur.dataset.chord,nextName=chordIdx+1<chordEls.length?chordEls[chordIdx+1].dataset.chord:"end";
- $("listenStatus").textContent=`🎤 On [${curName}] · listening for [${nextName}]`;
+ let nextName=chordIdx+1<chordEls.length?chordEls[chordIdx+1].dataset.chord:"finish";
+ $("listenStatus").textContent=`🎤 Playing [${curName}] (${chordIdx+1}/${chordEls.length}) · next [${nextName}]`;
 }
-function stopChordListen(){
+function showScoreSummary(){
+ if(listenStats.matched<2)return;
+ let attempts=listenStats.direct+listenStats.skipped;
+ let directRatio=attempts?listenStats.direct/attempts:1;
+ let clarityPct=Math.round((listenStats.claritySum/Math.max(1,listenStats.matched))*100);
+ let overall=Math.round(Math.max(0,Math.min(100,(directRatio*0.65+(clarityPct/100)*0.35)*100)));
+ let badge=overall>=90?"🔥 Spot on!":overall>=75?"🎯 Great job!":overall>=55?"👍 Nice run!":"🎸 Keep practicing!";
+ $("scoreValue").textContent=overall+"%";
+ $("scoreTitle").textContent=badge;
+ $("scoreDetail").textContent=`Chords hit: ${listenStats.matched+1}/${listenStats.total} · Direct: ${listenStats.direct} · Clarity: ${clarityPct}%`;
+ $("scoreCard").classList.add("show");
+}
+function stopChordListen(showScore=false){
+ if(finishTimer){clearTimeout(finishTimer);finishTimer=null}
  if(listenRaf){cancelAnimationFrame(listenRaf);listenRaf=null}
  if(listenStream){listenStream.getTracks().forEach(t=>t.stop());listenStream=null}
  if(listenCtx){listenCtx.close();listenCtx=null}
  listenAnalyser=null;listenFreq=null;
  chordEls.forEach(el=>el.classList.remove("now","next"));
+ $("tabContent").querySelectorAll(".song-line.active-line").forEach(el=>el.classList.remove("active-line"));
+ $("readerChords").querySelectorAll(".mini-chord.active-chord").forEach(el=>el.classList.remove("active-chord"));
  $("listenBtn").classList.remove("active");
  $("listenBtn").textContent="🎤 Follow";
  $("listenBar").classList.remove("show");
+ if(showScore)showScoreSummary();
 }
 function scoreChord(chroma,pcs){
  let hit=0,miss=0;
@@ -296,7 +350,6 @@ function listenLoop(){
  }
  if(totalEnergy>0.015){
   for(let i=0;i<12;i++)chroma[i]/=totalEnergy;
-  // Score unique chords present in this song
   let unique=[...new Set(chordEls.map(e=>e.dataset.chord))];
   let bestChord="",bestScore=-9;
   for(let name of unique){
@@ -308,13 +361,19 @@ function listenLoop(){
    if(bestChord===stableChord)stableCount++;else{stableChord=bestChord;stableCount=1}
    let now=performance.now();
    if(stableCount>=3&&now-lastAdvanceTs>650){
-    // Look ahead up to 3 chords for a match
     let curName=chordEls[chordIdx]?.dataset.chord;
     for(let look=1;look<=3&&chordIdx+look<chordEls.length;look++){
      let cand=chordEls[chordIdx+look].dataset.chord;
      if(cand===bestChord&&(cand!==curName||now-lastAdvanceTs>1600)){
       lastAdvanceTs=now;
-      highlightChordAt(chordIdx+look,true);
+      listenStats.matched++;
+      if(look===1)listenStats.direct++;else listenStats.skipped+=(look-1);
+      listenStats.claritySum+=Math.min(1,Math.max(0.35,(bestScore-0.035)/0.14));
+      let nextIdx=chordIdx+look;
+      highlightChordAt(nextIdx,true);
+      if(nextIdx>=chordEls.length-1&&!finishTimer){
+       finishTimer=setTimeout(()=>stopChordListen(true),1200);
+      }
       break;
      }
     }
@@ -323,13 +382,9 @@ function listenLoop(){
  }
  listenRaf=requestAnimationFrame(listenLoop);
 }
-$("tabContent").addEventListener("click",e=>{
- let sp=e.target.closest(".chord[data-ci]");
- if(sp&&listenAnalyser){lastAdvanceTs=performance.now();highlightChordAt(Number(sp.dataset.ci),true)}
-});
-$("listenBtn").onclick=async()=>{
- if(listenAnalyser){stopChordListen();return}
+async function startChordListen(){
  stopAutoScroll();
+ $("scoreCard").classList.remove("show");
  chordEls=[...$("tabContent").querySelectorAll(".chord[data-ci]")];
  if(!chordEls.length)return;
  try{
@@ -342,6 +397,7 @@ $("listenBtn").onclick=async()=>{
   listenFreq=new Float32Array(listenAnalyser.frequencyBinCount);
   src.connect(listenAnalyser);
   stableChord="";stableCount=0;lastAdvanceTs=performance.now();
+  listenStats={matched:0,direct:0,skipped:0,claritySum:0,total:chordEls.length};
   $("listenBtn").classList.add("active");
   $("listenBtn").textContent="🎤 Listening";
   $("listenBar").classList.add("show");
@@ -350,6 +406,84 @@ $("listenBtn").onclick=async()=>{
  }catch(e){
   $("listenBar").classList.add("show");
   $("listenStatus").textContent="Microphone unavailable — allow mic access to follow chords.";
+ }
+}
+$("tabContent").addEventListener("click",e=>{
+ let sp=e.target.closest(".chord[data-ci]");
+ if(sp&&listenAnalyser){lastAdvanceTs=performance.now();highlightChordAt(Number(sp.dataset.ci),true)}
+});
+$("listenBtn").onclick=()=>{if(listenAnalyser)stopChordListen(true);else startChordListen()};
+$("scoreReplay").onclick=()=>startChordListen();
+$("scoreClose").onclick=()=>$("scoreCard").classList.remove("show");
+
+// Web Audio API Metronome
+let metroCtx=null,metroTimer=null,metroRunning=false,metroBpm=100,metroBeats=4,metroBeat=0,metroNextTime=0,tapTimes=[];
+function renderMetroDots(){
+ $("metroDots").innerHTML=Array.from({length:metroBeats},(_,i)=>`<span class="metro-dot" id="mdot${i}"></span>`).join("");
+}
+function updateMetroUi(){
+ $("metroBpmLabel").textContent=metroBpm+" BPM";
+ $("metroSlider").value=metroBpm;
+ $("metroSig").textContent=metroBeats+"/4";
+ $("metroToggle").textContent=metroRunning?"⏹ Stop":"▶ Start";
+ $("metroBtn").textContent=metroRunning?`♩ ${metroBpm}`:"♩ Metro";
+ $("metroBtn").classList.toggle("active",metroRunning||$("metroBar").classList.contains("show"));
+}
+function scheduleMetroClick(beatIdx,time){
+ let osc=metroCtx.createOscillator(),gain=metroCtx.createGain();
+ osc.type="triangle";
+ osc.frequency.value=beatIdx===0?1200:820;
+ gain.gain.setValueAtTime(beatIdx===0?0.35:0.22,time);
+ gain.gain.exponentialRampToValueAtTime(0.001,time+0.045);
+ osc.connect(gain);gain.connect(metroCtx.destination);
+ osc.start(time);osc.stop(time+0.05);
+ let delay=Math.max(0,(time-metroCtx.currentTime)*1000);
+ setTimeout(()=>{
+  for(let i=0;i<metroBeats;i++){let d=$("mdot"+i);if(d)d.classList.remove("on","accent")}
+  let cur=$("mdot"+beatIdx);
+  if(cur){cur.classList.add("on");if(beatIdx===0)cur.classList.add("accent")}
+ },delay);
+}
+function metroScheduler(){
+ while(metroNextTime<metroCtx.currentTime+0.12){
+  scheduleMetroClick(metroBeat,metroNextTime);
+  metroNextTime+=60/metroBpm;
+  metroBeat=(metroBeat+1)%metroBeats;
+ }
+}
+function startMetronome(){
+ if(metroRunning)return;
+ if(!metroCtx)metroCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(metroCtx.state==="suspended")metroCtx.resume();
+ metroRunning=true;metroBeat=0;metroNextTime=metroCtx.currentTime+0.04;
+ metroTimer=setInterval(metroScheduler,25);
+ updateMetroUi();
+}
+function stopMetronome(){
+ if(metroTimer){clearInterval(metroTimer);metroTimer=null}
+ metroRunning=false;
+ for(let i=0;i<metroBeats;i++){let d=$("mdot"+i);if(d)d.classList.remove("on","accent")}
+ updateMetroUi();
+}
+function setBpm(v){metroBpm=Math.max(40,Math.min(200,Math.round(v)));updateMetroUi()}
+renderMetroDots();
+$("metroBtn").onclick=()=>{
+ let bar=$("metroBar"),open=bar.classList.toggle("show");
+ if(!open)stopMetronome();
+ updateMetroUi();
+};
+$("metroToggle").onclick=()=>metroRunning?stopMetronome():startMetronome();
+$("metroMinus").onclick=()=>setBpm(metroBpm-5);
+$("metroPlus").onclick=()=>setBpm(metroBpm+5);
+$("metroSlider").oninput=e=>setBpm(Number(e.target.value));
+$("metroSig").onclick=()=>{metroBeats=metroBeats===4?3:4;metroBeat=0;renderMetroDots();updateMetroUi()};
+$("metroTap").onclick=()=>{
+ let now=performance.now();
+ tapTimes=tapTimes.filter(t=>now-t<2500);
+ tapTimes.push(now);
+ if(tapTimes.length>=2){
+  let avg=(tapTimes[tapTimes.length-1]-tapTimes[0])/(tapTimes.length-1);
+  setBpm(60000/avg);
  }
 };
 $("clearChords").onclick=()=>{selectedChords=[];renderChords();renderChordMatches()};
