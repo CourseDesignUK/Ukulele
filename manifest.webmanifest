@@ -1,0 +1,25 @@
+{
+  "name": "Ciren Uke Group",
+  "short_name": "Ciren Uke",
+  "description": "Ukulele tab library, chord guide, chromatic tuner, and metronome for Ciren Uke Group.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1520",
+  "theme_color": "#0b1520",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
